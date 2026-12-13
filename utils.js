@@ -47,7 +47,7 @@ export function setLoading(isLoading) {
     // Animate lamp
     lampButton.classList.remove("compact");
     lampButton.classList.add("loading");
-    lampText.textContent = "Summoning Gift Ideas...";
+    lampText.textContent = "Finding thoughtful ideas...";
   } else {
     // Show output
     outputContainer.classList.remove("hidden");
@@ -56,6 +56,6 @@ export function setLoading(isLoading) {
     // Restore lamp to compact state
     lampButton.classList.remove("loading");
     lampButton.classList.add("compact");
-    lampText.textContent = "Rub the Lamp";
+    lampText.textContent = "Find my gift ideas";
   }
 }

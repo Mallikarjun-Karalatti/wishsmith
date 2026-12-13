@@ -9,48 +9,113 @@
   <body>
     <div class="app-container">
       <header class="app-header">
-        <div class="title-group">
-          <img src="assets/genie.svg" alt="Genie" class="genie-icon-img" />
-          <h1>Wishsmith</h1>
+        <a class="brand" href="/" aria-label="Wishsmith home">
+          <img src="assets/genie.svg" alt="" class="genie-icon-img" />
+          <span>Wishsmith</span>
+        </a>
+        <div class="header-note">
+          <span class="status-dot" aria-hidden="true"></span>
+          Thoughtful gifting, made easier
         </div>
       </header>
 
       <main class="main-content">
+        <section class="hero">
+          <p class="eyebrow">
+            <span aria-hidden="true">✦</span>
+            YOUR PERSONAL GIFTING SIDEKICK
+          </p>
+          <h1>Make their next <em>“wow”</em> moment happen.</h1>
+          <p class="hero-copy">
+            Tell us a little about someone you love. We’ll find ideas that feel
+            like you really know them.
+          </p>
+        </section>
+
         <form id="gift-form" class="gift-form">
-          <div class="input-section">
-            <div class="input-wrapper">
-              <textarea
-                id="user-input"
-                placeholder="e.g., My friend who loves hiphop music has a birthday coming up in 3 days. 40-60 bucks budget. I live in..."
-              ></textarea>
-            </div>
+          <label class="field-label" for="user-input">
+            Who are you shopping for?
+          </label>
+          <p class="field-help">
+            Share the occasion, their interests, your budget, or anything else
+            that helps.
+          </p>
+
+          <div class="input-wrapper">
+            <textarea
+              id="user-input"
+              name="user-input"
+              rows="4"
+              maxlength="1000"
+              required
+              placeholder="My friend loves live music, has a birthday next week, and I have about $50 to spend..."
+            ></textarea>
           </div>
 
-          <div class="lamp-container">
+          <div class="prompt-suggestions" aria-label="Example prompts">
+            <span class="suggestion-label">Try</span>
+            <button
+              class="prompt-chip"
+              type="button"
+              data-prompt="My sister loves to cook, and I need a thoughtful birthday gift under $40."
+            >
+              A home cook
+            </button>
+            <button
+              class="prompt-chip"
+              type="button"
+              data-prompt="My best friend is into hiking and camping. What could I get them for around $60?"
+            >
+              An outdoor lover
+            </button>
+            <button
+              class="prompt-chip"
+              type="button"
+              data-prompt="I need a meaningful anniversary gift for my partner. We love taking weekend trips together."
+            >
+              My partner
+            </button>
+          </div>
+
+          <div class="form-footer">
             <button
               type="submit"
               id="lamp-button"
               class="lamp-btn"
-              aria-label="Rub the Lamp"
+              aria-label="Find gift ideas"
             >
-              <span class="lamp-icon">
+              <span class="lamp-icon" aria-hidden="true">
                 <img
                   src="assets/lamp.svg"
-                  alt="Magic Lamp"
+                  alt=""
                   class="lamp-icon-img"
                 />
               </span>
-              <span class="lamp-text">Rub the Lamp</span>
+              <span class="lamp-text">Find my gift ideas</span>
+              <span class="button-arrow" aria-hidden="true">↗</span>
             </button>
+            <span class="privacy-note">
+              <span aria-hidden="true">✦</span>
+              Made just for your person
+            </span>
           </div>
         </form>
 
-        <section class="output-section">
-          <div id="output-container" class="hidden">
+        <section class="output-section" aria-label="Gift recommendations">
+          <div id="output-container" class="hidden" aria-live="polite">
+            <div class="output-heading">
+              <p class="eyebrow">A LITTLE INSPIRATION</p>
+              <h2>Your gift shortlist</h2>
+            </div>
             <div id="output-content"></div>
           </div>
         </section>
       </main>
+
+      <footer class="app-footer">
+        <span>Good gifts make people feel known.</span>
+        <span>Made with care by Wishsmith</span>
+      </footer>
     </div>
 
     <script type="module" src="./index.js"></script>

@@ -11,6 +11,14 @@ function start() {
   // Setup UI event listeners
   userInput.addEventListener("input", () => autoResizeTextarea(userInput));
   giftForm.addEventListener("submit", handleGiftRequest);
+
+  document.querySelectorAll(".prompt-chip").forEach((button) => {
+    button.addEventListener("click", () => {
+      userInput.value = button.dataset.prompt ?? "";
+      autoResizeTextarea(userInput);
+      userInput.focus();
+    });
+  });
 }
 
 async function handleGiftRequest(e) {
